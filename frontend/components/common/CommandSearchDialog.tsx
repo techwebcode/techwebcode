@@ -26,6 +26,7 @@ import {
   Wrench,
   LucideIcon,
   Layers,
+  Lock,
 } from "lucide-react";
 import { TOOL_NAV_CATEGORIES } from "@/constants/navigationData";
 
@@ -80,6 +81,16 @@ const SEARCHABLE_ITEMS: SearchItem[] = [
     icon: ArrowLeftRight,
     badge: "NEW",
     synonyms: ["diff", "compare", "code", "merge", "changes", "side by side", "hunk", "patch", "git diff"],
+  },
+  {
+    id: "aes-encrypt-decrypt",
+    name: "AES Encrypt & Decrypt",
+    category: "Security & Crypto",
+    description: "Encrypt and decrypt text using AES-CBC, PKCS#7 padding, and Base64 ciphertext:IV format.",
+    href: "/tools/aes-encrypt-decrypt",
+    icon: Lock,
+    badge: "NEW",
+    synonyms: ["aes", "aes-cbc", "encrypt", "decrypt", "pkcs7", "iv", "cipher", "crypto", "base64", "dat"],
   },
   {
     id: "jwt-decoder",

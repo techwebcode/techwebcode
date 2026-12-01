@@ -68,6 +68,58 @@ export default function ToolSeoSection({ data }: ToolSeoSectionProps) {
         )}
       </div>
 
+      {/* 2b. Optional Detailed Documentation Sections */}
+      {data.documentationSections && data.documentationSections.length > 0 && (
+        <div className="grid gap-6 md:grid-cols-2">
+          {data.documentationSections.map((sec, idx) => (
+            <div
+              key={idx}
+              className={`rounded-2xl border bg-card p-6 space-y-3 shadow-xs ${
+                sec.code || sec.rows ? "md:col-span-2" : ""
+              }`}
+            >
+              <h2 className="text-lg font-bold tracking-tight text-foreground">
+                {sec.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                {sec.body}
+              </p>
+
+              {sec.rows && sec.rows.length > 0 && (
+                <div className="overflow-x-auto pt-1">
+                  <table className="w-full text-left text-xs border-collapse rounded-xl overflow-hidden border border-border">
+                    <thead>
+                      <tr className="bg-muted/50 border-b border-border text-foreground">
+                        <th className="px-3.5 py-2.5 font-semibold">Variant</th>
+                        <th className="px-3.5 py-2.5 font-semibold">UTF-8 Key Size</th>
+                        <th className="px-3.5 py-2.5 font-semibold">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {sec.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="bg-background/60">
+                          <td className="px-3.5 py-2 font-mono font-bold text-foreground">
+                            {row.label}
+                          </td>
+                          <td className="px-3.5 py-2 font-mono text-foreground">{row.value}</td>
+                          <td className="px-3.5 py-2 text-muted-foreground">{row.notes}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {sec.code && (
+                <pre className="p-3.5 rounded-xl bg-muted/40 border border-border font-mono text-xs text-foreground overflow-x-auto leading-relaxed">
+                  <code>{sec.code}</code>
+                </pre>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* 3. Practical Before / After Examples */}
       {data.examples && data.examples.length > 0 && (
         <div className="space-y-6">

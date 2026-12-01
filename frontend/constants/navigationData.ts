@@ -17,6 +17,7 @@ import {
   Compass,
   Wrench,
   Terminal,
+  Lock,
 } from "lucide-react";
 
 export interface ToolNavItem {
@@ -51,6 +52,7 @@ export const FALLBACK_TOOLS = [
   { id: 28, name: "Code Difference Checker", slug: "code-diff-checker" },
   { id: 19, name: "SHA-1 Hash Generator", slug: "sha1-hash-generator" },
   { id: 20, name: "Comma Separator", slug: "comma-separator" },
+  { id: 21, name: "AES Encrypt & Decrypt", slug: "aes-encrypt-decrypt" },
 ];
 
 export const TOOL_NAV_CATEGORIES: ToolCategoryGroup[] = [
@@ -96,6 +98,15 @@ export const TOOL_NAV_CATEGORIES: ToolCategoryGroup[] = [
   {
     title: "SECURITY & CRYPTO",
     tools: [
+      {
+        id: 21,
+        name: "AES Encrypt & Decrypt",
+        slug: "aes-encrypt-decrypt",
+        href: "/tools/aes-encrypt-decrypt",
+        description: "Encrypt and decrypt text with AES-CBC, PKCS#7, and Base64.",
+        icon: Lock,
+        badge: "NEW",
+      },
       {
         id: 4,
         name: "JWT Decoder",

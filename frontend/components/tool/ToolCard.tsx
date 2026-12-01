@@ -23,6 +23,7 @@ import {
   Link as LinkIcon,
   RefreshCw,
   BookOpen,
+  Lock,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -63,6 +64,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   LinkIcon,
   "refresh-cw": RefreshCw,
   RefreshCw,
+  lock: Lock,
+  Lock,
 };
 
 // Developer-focused spec tag mapping for high clarity
@@ -76,6 +79,7 @@ const TOOL_SPECS: Record<string, { specTag: string; ioPill: string }> = {
   base64: { specTag: "RFC 4648", ioPill: "Raw Text ↔ Base64" },
   "uuid-generator": { specTag: "RFC 4122 v4", ioPill: "Crypto UUID Generator" },
   "timestamp-converter": { specTag: "RFC 3339", ioPill: "Epoch ↔ ISO Date" },
+  "aes-encrypt-decrypt": { specTag: "AES-CBC · PKCS#7", ioPill: "Plaintext ↔ Base64:IV" },
 };
 
 export interface RelatedGuide {

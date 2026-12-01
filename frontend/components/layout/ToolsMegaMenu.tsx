@@ -25,6 +25,7 @@ import {
   Braces,
   Binary,
   Hash,
+  Lock,
   LucideIcon,
   ArrowRight,
 } from "lucide-react";
@@ -51,6 +52,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Braces,
   Binary,
   Hash,
+  Lock,
   "file-code": FileCode,
   "check-circle-2": CheckCircle2,
   "minimize-2": Minimize2,
@@ -65,6 +67,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   "refresh-cw": RefreshCw,
   "clock": Clock,
   "wrench": Wrench,
+  "lock": Lock,
 };
 
 function resolveToolIcon(icon: any): LucideIcon {

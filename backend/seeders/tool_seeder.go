@@ -249,6 +249,21 @@ func SeedTools(db *gorm.DB) error {
 			SeoTitle:         "Code Difference Checker — Side-by-Side Code Diff Online | TechWebCode",
 			SeoDescription:   "Compare two versions of code online with TechWebCode's Code Difference Checker. Side-by-side view, git-style unified diff, word-level diff, change navigation, and 100% client-side privacy.",
 		},
+		{
+			Name:             "AES Encrypt & Decrypt",
+			Slug:             "aes-encrypt-decrypt",
+			CategorySlug:     "security",
+			ShortDescription: "Encrypt and decrypt text using AES-CBC with a compatible AES key.",
+			Description:      "Encrypt and decrypt text using AES-CBC with PKCS#7 padding and standard Base64 ciphertext:IV (DAT) format 100% client-side in your browser.",
+			Icon:             "Lock",
+			Featured:         true,
+			Popular:          false,
+			IsNew:            true,
+			SortOrder:        21,
+			Status:           true,
+			SeoTitle:         "AES Encrypt & Decrypt Online | TechWebCode",
+			SeoDescription:   "Encrypt and decrypt text using AES-CBC with PKCS#7 padding and Base64 output. A browser-based AES encryption tool compatible with the ciphertext:IV format.",
+		},
 	}
 
 	// Verify no duplicate slugs exist in seed data array

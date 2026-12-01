@@ -28,6 +28,7 @@ import {
   Link as LinkIcon,
   RefreshCw,
   Clock,
+  Lock,
 } from "lucide-react";
 import {
   Sheet,
@@ -55,6 +56,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   RefreshCw,
   Clock,
   Wrench,
+  Lock,
 };
 
 function resolveToolIcon(icon: any): LucideIcon {

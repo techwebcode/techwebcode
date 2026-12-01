@@ -184,6 +184,16 @@ const DEFAULT_TOOLS: Record<string, Tool> = {
     seoTitle: "Comma Separator & List Formatter Online | TechWebCode",
     seoDescription: "Convert newline lists into comma-separated values or split delimited text into lines online. Fast, customizable with quotes, deduplication, and in-browser processing.",
   },
+  "aes-encrypt-decrypt": {
+    id: 21,
+    name: "AES Encrypt & Decrypt",
+    slug: "aes-encrypt-decrypt",
+    description: "Encrypt and decrypt text using AES-CBC with PKCS#7 padding and standard Base64 ciphertext:IV output directly in your browser.",
+    shortDescription: "Encrypt and decrypt text using AES-CBC with a compatible AES key.",
+    featured: true,
+    seoTitle: "AES Encrypt & Decrypt Online | TechWebCode",
+    seoDescription: "Encrypt and decrypt text using AES-CBC with PKCS#7 padding and Base64 output. A browser-based AES encryption tool compatible with the ciphertext:IV format.",
+  },
 };
 
 export async function generateMetadata({

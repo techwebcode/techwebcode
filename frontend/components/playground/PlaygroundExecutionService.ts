@@ -174,6 +174,31 @@ async function getGoWasmInstance(onStatus?: (msg: string) => void): Promise<bool
 
 let sqlJsPromise: Promise<any> | null = null;
 
+async function fetchSqlWasmBinary(): Promise<ArrayBuffer | null> {
+  const candidateUrls = [
+    "/wasm/sql-wasm-browser.wasm",
+    "/wasm/sql-wasm.wasm",
+    "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.15.2/sql-wasm.wasm",
+    "https://cdn.jsdelivr.net/npm/sql.js@1.15.2/dist/sql-wasm.wasm",
+  ];
+
+  for (const url of candidateUrls) {
+    try {
+      const resp = await fetch(url, { cache: "default" });
+      if (resp.ok) {
+        const buffer = await resp.arrayBuffer();
+        if (buffer && buffer.byteLength > 0) {
+          return buffer;
+        }
+      }
+    } catch {
+      // Continue to next fallback URL
+    }
+  }
+
+  return null;
+}
+
 async function getSqlJsInstance(onStatus?: (msg: string) => void): Promise<any> {
   if (typeof window === "undefined") {
     throw new Error("SQL WebAssembly requires a browser environment.");
@@ -181,14 +206,30 @@ async function getSqlJsInstance(onStatus?: (msg: string) => void): Promise<any> 
   if (sqlJsPromise) return sqlJsPromise;
 
   sqlJsPromise = (async () => {
-    onStatus?.("Loading SQLite WebAssembly engine (sql-wasm.wasm)...");
-    const initSqlJsModule = await import("sql.js");
-    const initSqlJs = initSqlJsModule.default || initSqlJsModule;
-    const SQL = await initSqlJs({
-      locateFile: (file: string) => `/wasm/${file}`,
-    });
-    onStatus?.("SQLite WebAssembly engine ready.");
-    return SQL;
+    try {
+      onStatus?.("Loading SQLite WebAssembly engine...");
+      const initSqlJsModule = await import("sql.js");
+      const initSqlJs = initSqlJsModule.default || initSqlJsModule;
+
+      // Pre-fetch WASM binary to supply directly to Emscripten, preventing async/sync fetch failures
+      const wasmBinary = await fetchSqlWasmBinary();
+
+      const config: Record<string, unknown> = {
+        locateFile: (file: string) => `/wasm/${file}`,
+      };
+
+      if (wasmBinary) {
+        config.wasmBinary = wasmBinary;
+      }
+
+      const SQL = await initSqlJs(config);
+      onStatus?.("SQLite WebAssembly engine ready.");
+      return SQL;
+    } catch (err) {
+      // Reset promise so subsequent run attempts can retry
+      sqlJsPromise = null;
+      throw err;
+    }
   })();
 
   return sqlJsPromise;

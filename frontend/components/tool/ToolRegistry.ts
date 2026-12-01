@@ -17,6 +17,7 @@ import ApiContractChecker from "@/components/tools/api-contract-checker/ApiContr
 import CodeDiffChecker from "@/components/tools/code-diff-checker/CodeDiffChecker";
 import Sha1HashGenerator from "@/components/tools/sha1-hash-generator/Sha1HashGenerator";
 import CommaSeparator from "@/components/tools/comma-separator/CommaSeparator";
+import AesEncryptDecrypt from "@/components/tools/aes-encrypt-decrypt/AesEncryptDecrypt";
 
 export type ToolComponent = React.ComponentType<{ tool: Tool }>;
 
@@ -64,6 +65,7 @@ export const TOOL_REGISTRY: Record<string, ToolComponent> = {
   "comma-separated-list": CommaSeparator,
   "list-to-comma-separated": CommaSeparator,
   "list-formatter": CommaSeparator,
+  "aes-encrypt-decrypt": AesEncryptDecrypt,
 };
 
 export function getToolComponent(slug: string): ToolComponent | null {

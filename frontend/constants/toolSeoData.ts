@@ -21,6 +21,14 @@ export interface ToolGuideRef {
   summary: string;
 }
 
+export interface ToolDocSection {
+  title: string;
+  body: string;
+  code?: string;
+  codeLanguage?: string;
+  rows?: Array<{ label: string; value: string; notes: string }>;
+}
+
 export interface ToolSeoItem {
   slug: string;
   name: string;
@@ -31,6 +39,7 @@ export interface ToolSeoItem {
   shortDescription: string;
   summary: string;
   technicalSpecs: string[];
+  documentationSections?: ToolDocSection[];
   keyFeatures: string[];
   howToUse: string[];
   examples: ToolExample[];
@@ -1211,6 +1220,141 @@ LOG_LEVEL=info`,
     ],
     relatedSlugs: ["json-formatter", "sql-formatter", "sha1-hash-generator", "base64"],
   },
+
+  "aes-encrypt-decrypt": {
+    slug: "aes-encrypt-decrypt",
+    name: "AES Encrypt & Decrypt",
+    category: "Security & Cryptography",
+    h1: "AES Encrypt & Decrypt",
+    seoTitle: "AES Encrypt & Decrypt Online | TechWebCode",
+    seoDescription:
+      "Encrypt and decrypt text using AES-CBC with PKCS#7 padding and Base64 output. A browser-based AES encryption tool compatible with the ciphertext:IV format.",
+    shortDescription:
+      "Encrypt and decrypt text using AES-CBC with a compatible AES key.",
+    summary:
+      "TechWebCode's AES Encrypt & Decrypt utility performs symmetric AES-CBC encryption and decryption with PKCS#7 padding directly inside your browser. It outputs and consumes the standard Base64 DAT format (base64(ciphertext):base64(iv)), ensuring exact byte-for-byte interoperability with Go applications and backend services built on the same AES-CBC, PKCS#7, and Base64 specification.",
+    technicalSpecs: [
+      "Cipher Mode: AES-CBC (Cipher Block Chaining, 16-byte block size)",
+      "Padding: PKCS#7 padding (1–16 bytes, full 16-byte block when aligned)",
+      "Key Sizes: 16 bytes (AES-128), 24 bytes (AES-192), or 32 bytes (AES-256) in UTF-8",
+      "IV Generation: Fresh 16-byte CSPRNG random IV per encryption (crypto.getRandomValues)",
+      "Payload Format: Standard RFC 4648 Base64 delimited as base64(ciphertext):base64(iv)",
+      "Execution: 100% client-side browser memory — keys and plaintexts never leave your device",
+    ],
+    documentationSections: [
+      {
+        title: "What is AES?",
+        body: "AES (Advanced Encryption Standard, FIPS 197) is a symmetric-key block cipher standardized by NIST. Symmetric encryption uses the exact same secret key to both encrypt plaintext into ciphertext and decrypt ciphertext back into plaintext. AES operates on fixed 128-bit (16-byte) data blocks and supports three standardized key lengths: 128-bit (16 bytes), 192-bit (24 bytes), and 256-bit (32 bytes).",
+      },
+      {
+        title: "What is AES-CBC?",
+        body: "CBC (Cipher Block Chaining) is a block cipher mode of operation where each 16-byte plaintext block is XORed with the previous ciphertext block before encryption, and the first plaintext block is XORed with a random 16-byte Initialization Vector (IV). Because each encryption generates a fresh random IV, encrypting the exact same plaintext twice with the same key produces completely different ciphertext outputs. Note that AES-CBC provides confidentiality only and does not authenticate ciphertext; for new applications requiring authenticated encryption, prefer AES-GCM.",
+      },
+      {
+        title: "How to Encrypt Text",
+        body: "1. Select Encrypt mode.\n2. Enter your AES secret key (16, 24, or 32 UTF-8 bytes — do not add extra spaces unless intentional, as keys are never trimmed).\n3. Enter or paste your UTF-8 plaintext.\n4. Click Encrypt Text. The tool converts both inputs to UTF-8 bytes, applies PKCS#7 padding, generates a random 16-byte IV, encrypts with AES-CBC, and formats the result as base64(ciphertext):base64(iv).",
+      },
+      {
+        title: "How to Decrypt Text",
+        body: "1. Select Decrypt mode.\n2. Enter the exact AES secret key used during encryption.\n3. Paste the encrypted DAT string in base64(ciphertext):base64(iv) format.\n4. Click Decrypt Text. The tool splits on the first colon, validates standard Base64, checks the 16-byte IV and block-aligned ciphertext length, decrypts with AES-CBC, validates and strips PKCS#7 padding, and decodes the result strictly as UTF-8.",
+      },
+      {
+        title: "Supported AES Key Lengths",
+        body: "Key length is always measured in UTF-8 encoded bytes rather than JavaScript character count. ASCII characters take 1 byte each, while accented characters or emojis can take 2 to 4 bytes each:",
+        rows: [
+          { label: "AES-128", value: "16 UTF-8 bytes (128 bits)", notes: "10 cipher rounds" },
+          { label: "AES-192", value: "24 UTF-8 bytes (192 bits)", notes: "12 cipher rounds" },
+          { label: "AES-256", value: "32 UTF-8 bytes (256 bits)", notes: "14 cipher rounds" },
+        ],
+      },
+      {
+        title: "DAT Ciphertext Format Explanation",
+        body: "The compatible DAT payload pairs the encrypted data and Initialization Vector into a single portable ASCII string separated by a single colon (:). Neither URL-safe Base64 (-/_) nor hex encoding is used, and the IV is not prepended into the ciphertext bytes—it always appears in standard Base64 after the colon:",
+        code: "base64(ciphertext):base64(iv)\n\nExample:\ncPNc1lCd/sGMLQIoHL7rgUJxGe9A9kOBxe3an1HGiM8=:OakXoc182EGYqW3tHq8dBg==",
+        codeLanguage: "text",
+      },
+      {
+        title: "Compatibility with Go AES-CBC Implementations",
+        body: "Compatibility is specifically limited to implementations using AES-CBC, PKCS#7 padding (16-byte block size), standard Base64 (base64.StdEncoding in Go), UTF-8 keys and plaintexts, and the base64(ciphertext):base64(iv) format. Other modes such as AES-GCM, AES-CTR, AES-ECB, zero padding, or prepended-IV formats are intentionally incompatible:",
+        code: `// Go reference compatible with TechWebCode AES Encrypt & Decrypt
+block, _ := aes.NewCipher([]byte(key)) // key must be 16, 24, or 32 bytes
+// Encrypt: pkcs7Pad(plaintext, 16) -> cipher.NewCBCEncrypter(block, iv)
+// Format: base64.StdEncoding.EncodeToString(ciphertext) + ":" + base64.StdEncoding.EncodeToString(iv)`,
+        codeLanguage: "go",
+      },
+    ],
+    keyFeatures: [
+      "Full compatibility with AES-128 (16B), AES-192 (24B), and AES-256 (32B) UTF-8 keys.",
+      "Exact PKCS#7 padding and strict PKCS#7 unpadding matching Go crypto/aes implementations.",
+      "Fresh cryptographically secure 16-byte random IV generated per encryption via Web Crypto CSPRNG.",
+      "Strict DAT parser (base64(ciphertext):base64(iv)) with RFC 4648 standard Base64 validation.",
+      "Live UTF-8 byte counter for keys and plaintexts to prevent multi-byte character length errors.",
+      "Zero key persistence: keys are never logged, trimmed, stored in browser storage, or sent over the network.",
+    ],
+    howToUse: [
+      "Choose Encrypt or Decrypt mode using the segmented toggle at the top of the workspace.",
+      "Enter a valid 16, 24, or 32 UTF-8 byte secret key in the AES Secret Key field.",
+      "Paste your plaintext (in Encrypt mode) or DAT-formatted ciphertext:IV string (in Decrypt mode).",
+      "Click Encrypt Text or Decrypt Text to run the cryptographic operation locally in your browser.",
+    ],
+    examples: [
+      {
+        title: "Go-Compatible AES-128-CBC Encryption (16-Byte Key)",
+        scenario:
+          "Encrypting a UTF-8 message using a 16-byte key into the standard Base64 ciphertext:IV format.",
+        beforeLabel: "Plaintext & Key (16 UTF-8 bytes)",
+        beforeCode: `Plaintext: Hello from Go AES-CBC!\nKey (16B): 1234567890123456`,
+        afterLabel: "DAT Output (base64(ciphertext):base64(iv))",
+        afterCode: `cPNc1lCd/sGMLQIoHL7rgUJxGe9A9kOBxe3an1HGiM8=:OakXoc182EGYqW3tHq8dBg==`,
+        explanation:
+          "The 22-byte plaintext is PKCS#7 padded with 10 bytes of 0x0a to 32 bytes (2 blocks), encrypted with a random 16-byte IV using AES-128-CBC, and encoded as standard Base64 separated by ':'.",
+      },
+      {
+        title: "Unicode & Emoji AES-256-CBC Payload (32-Byte Key)",
+        scenario:
+          "Encrypting multi-byte UTF-8 text and emoji characters cleanly for cross-language decryption in Go.",
+        beforeLabel: "Plaintext & Key (32 UTF-8 bytes)",
+        beforeCode: `Plaintext: TechWebCode AES-CBC Demo — Secret Payload 🚀\nKey (32B): 12345678901234567890123456789012`,
+        afterLabel: "DAT Output (base64(ciphertext):base64(iv))",
+        afterCode: `fJFsG8UZ2HHEuj/VBJjciKzwDciwDxtu8ntXug4Q9ofXTMQGTEQ/aTxx1o1H9yRgM5wbh+/vKLPuuZnptU43yQ==:bDSDrR56/nNViOk1Yn0WMQ==`,
+        explanation:
+          "Multi-byte UTF-8 characters (em-dash and emoji) are encoded faithfully before encryption and validated strictly with fatal UTF-8 decoding on decryption.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does the tool require 16, 24, or 32 UTF-8 bytes for the key?",
+        answer:
+          "The AES cipher specification strictly defines three key sizes: 128 bits (16 bytes), 192 bits (24 bytes), and 256 bits (32 bytes). Because UTF-8 characters such as accented letters or emojis use 2 to 4 bytes, key length is validated in UTF-8 bytes rather than character count.",
+      },
+      {
+        question: "Why does encrypting the same text twice produce different ciphertext?",
+        answer:
+          "Every encryption generates a new cryptographically random 16-byte Initialization Vector (IV). In AES-CBC mode, the IV randomizes the first block and cascades through every subsequent block, preventing identical plaintexts from producing identical ciphertexts.",
+      },
+      {
+        question: "What is the ciphertext:IV (DAT) format?",
+        answer:
+          "The output combines standard Base64-encoded ciphertext and standard Base64-encoded 16-byte IV separated by a single colon: base64(ciphertext):base64(iv). This matches Go backend implementations that store encrypted values and IVs side-by-side without prepending the IV.",
+      },
+      {
+        question: "Are my secret keys or encrypted data sent to any server?",
+        answer:
+          "No. Encryption and decryption run 100% locally in your browser memory. Keys, plaintexts, and ciphertexts are never transmitted over the network, logged to the console, or written to localStorage, sessionStorage, cookies, or URLs.",
+      },
+      {
+        question: "Why did decryption say 'Unable to decrypt. Check the AES key and ciphertext format.'?",
+        answer:
+          "In AES-CBC, any mismatch in the secret key, altered ciphertext byte, corrupted IV, or incompatible padding/encoding causes PKCS#7 padding validation or UTF-8 decoding to fail. Because AES-CBC is unauthenticated, a failure can result from either an incorrect key or modified ciphertext.",
+      },
+      {
+        question: "Is this compatible with AES-GCM or OpenSSL salted output?",
+        answer:
+          "No. Compatibility is strictly limited to systems using raw UTF-8 AES keys (16, 24, or 32 bytes), AES-CBC mode, PKCS#7 padding, and standard Base64 output formatted as base64(ciphertext):base64(iv). AES-GCM, AES-CTR, AES-ECB, passphrase KDFs, and Salted__ formats are not compatible.",
+      },
+    ],
+    relatedSlugs: ["base64", "sha1-hash-generator", "jwt-decoder", "uuid-generator"],
+  },
 };
 
 export function getCanonicalToolSlug(slug: string): string {
@@ -1444,6 +1588,18 @@ export const INITIAL_TOOLS: Tool[] = [
     popular: true,
     isNew: true,
     category: { id: 4, name: "Utilities", slug: "utilities" },
+  },
+  {
+    id: 21,
+    name: "AES Encrypt & Decrypt",
+    slug: "aes-encrypt-decrypt",
+    description: "Encrypt and decrypt UTF-8 text using AES-CBC with PKCS#7 padding and standard Base64 ciphertext:IV (DAT) output entirely in your browser.",
+    shortDescription: "Encrypt and decrypt text using AES-CBC with a compatible AES key.",
+    icon: "lock",
+    featured: true,
+    popular: false,
+    isNew: true,
+    category: { id: 2, name: "Security & Cryptography", slug: "security-cryptography" },
   },
 ];
 
